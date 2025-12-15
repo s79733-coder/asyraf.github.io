@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Bento Grid Landing Page - Asyraf Bin Ishak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset and Global Styles */
+        :root {
+            /* Rule 4: Clean, scientific, and modern color palette */
+            --color-background: #F8F9FA; /* Soft light grey/white */
+            --color-surface: #FFFFFF; /* Pure white for cards */
+            --color-text-primary: #212529; /* Dark grey/black */
+            --color-text-secondary: #6C757D; /* Medium grey */
+            /* THEME: Deep Ocean Blue (UMT Theme) */
+            --color-accent: #004A77; 
+            --color-border: #E9ECEF; /* Very light border */
+
+            --border-radius-lg: 16px;
+            --spacing-lg: 24px;
+            --spacing-md: 16px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            min-height: 100vh;
+            padding: var(--spacing-lg);
+        }
+
+        /* --- Bento Grid Container (Rule 2: Responsive Grid) --- */
+        .bento-grid {
+            display: grid;
+            gap: var(--spacing-md); /* Gap between grid items */
+            max-width: 1200px; /* Max width for desktop viewing */
+            margin: 0 auto;
+        }
+
+        /* --- Bento Card Styling --- */
+        .bento-card {
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+            padding: var(--spacing-md);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column; 
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            color: var(--color-accent);
+        }
+
+        .card-content {
+            font-size: 0.95em;
+            line-height: 1.5;
+            flex-grow: 1; 
+        }
+        
+        .card-content p {
+            margin-bottom: 4px;
+        }
+
+        .card-footer {
+            margin-top: auto; 
+            padding-top: 8px;
+            border-top: 1px solid var(--color-border);
+        }
+        
+        .social-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            margin-right: var(--spacing-md);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Specific Card Styles for Content Formatting */
+        .card-location .location-time {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--color-accent);
+            text-align: center;
+        }
+        
+        .card-stack ul {
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .card-stack li {
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 500;
+            border: 1px solid var(--color-border);
+        }
+
+        .card-playlist {
+            min-height: 100px; 
+            justify-content: center;
+            align-items: center;
+            font-style: italic;
+        }
+        
+        .card-case-study .case-study-title {
+            font-weight: 600;
+            color: var(--color-accent);
+            font-size: 1.1em;
+            margin-bottom: 4px;
+        }
+
+
+        /* --- DESKTOP LAYOUT (Rule 2: Grid Layout) --- */
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr); 
+                grid-auto-rows: minmax(150px, auto); 
+            }
+
+            /* --- Grid Item Sizing (Same as before) --- */
+            .card-profile { grid-column: span 2; grid-row: span 2; justify-content: space-between; }
+            .card-location { grid-column: span 1; grid-row: span 1; justify-content: center; align-items: center; }
+            .card-tech-stack { grid-column: span 1; grid-row: span 2; }
+            .card-case-study { grid-column: span 2; grid-row: span 1; }
+            .card-hobby { grid-column: span 1; grid-row: span 1; }
+            .card-playlist { grid-column: span 4; grid-row: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="bento-grid">
+        
+        <section class="bento-card card-profile">
+            <div class="card-header">STUDENT PROFILE</div>
+            <div class="card-content">
+                <h1 style="font-size: 2em; font-weight: 800; color: var(--color-text-primary);">ASYRAF BIN ISHAK</h1>
+                <p style="color: var(--color-accent); font-weight: 600;">BSc. Sains Agroteknologi</p>
+                <p>Year: 1</p>
+                <p style="margin-top: var(--spacing-md); font-style: italic; font-weight: 500;">
+                    Tagline: 'Innovating food safety.'
+                </p>
+            </div>
+            <div class="card-footer social-links">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">UMT Portal</a>
+            </div>
+        </section>
+
+        <section class="bento-card card-location">
+            <div class="card-content">
+                <p style="font-weight: 600; margin-bottom: 8px;">CURRENT LOCATION</p>
+                <p class="location-time">
+                    UMT, Kuala Nerus
+                    <br>11:19 AM (GMT+8)
+                </p>
+            </div>
+        </section>
+
+        <section class="bento-card card-tech-stack">
+            <div class="card-header">KEY MODULES / SKILLS</div>
+            <div class="card-content card-stack">
+                <ul>
+                    <li>Food Chemistry</li>
+                    <li>Food Microbiology</li>
+                    <li>Advanced Excel</li>
+                    <li>Lab Analysis Techniques</li>
+                    <li>Food Safety Systems</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="bento-card card-case-study">
+            <div class="card-header">RECENT CASE STUDY</div>
+            <div class="card-content">
+                <p class="case-study-title">Starch Gelatinization in Local Kuih</p>
+                <p style="color: var(--color-text-secondary);">
+                    Analyzing texture profiles of **Kuih Lapis** (a layered rice cake) using Rheology to understand how different starch sources and cooking times affect gelatinization and final product consistency.
+                </p>
+            </div>
+        </section>
+
+        <section class="bento-card card-hobby">
+            <div class="card-header">LEISURE ACTIVITY</div>
+            <div class="card-content">
+                <p style="font-weight: 600;">Evening Walks</p>
+                <p style="color: var(--color-text-secondary);">
+                    Stress relief and reflection while walking along **Pantai UMT** (UMT Beach) after classes.
+                </p>
+            </div>
+        </section>
+
+        <section class="bento-card card-playlist">
+            <div class="card-header" style="width: 100%;">STUDY PLAYLIST</div>
+            <div class="card-content" style="text-align: center;">
+                <p>
+                    [Placeholder for Spotify/YouTube Music Embed]
+                </p>
+                <p style="color: var(--color-text-secondary); margin-top: 5px;">
+                    Currently listening to: Focus & Flow Instrumentals
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
